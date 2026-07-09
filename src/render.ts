@@ -235,11 +235,12 @@ export function drawPredator(
   if (!lit) return;
   drawImageSmoothingOff(ctx);
   const sheets = predatorFrames(p.kind);
-  const isMoving = p.dir !== null;
   const phase = Math.floor(p.animPhase);
   let frame: number;
-  if (p.kind === 'lure' && !isMoving) {
-    // Use lure-bob loop when patrolling/sitting.
+  if (p.kind === 'lure' && p.state === 'patrol') {
+    // The Lure's "tell" is the beckoning lure-light, drawn as the lure-bob
+    // loop while it's patrolling. When it locks on, it drops the lure and
+    // switches to its swim cycle to chase.
     const bobPhase = Math.floor(p.animPhase) % sheets.bob.length;
     frame = sheets.bob[bobPhase];
   } else {
